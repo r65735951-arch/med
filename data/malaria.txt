@@ -1,0 +1,31 @@
+Malaria
+https://www.who.int/news-room/fact-sheets/detail/malaria
+Overview and Key Facts
+Malaria is a life-threatening disease spread to humans by some types of mosquitoes. It is mostly found in tropical countries and disproportionately affects the WHO African Region. Malaria is both preventable and curable when detected early and managed appropriately, yet it remains a major global public health challenge causing hundreds of millions of cases and hundreds of thousands of deaths annually. Infants, children under 5 years of age, pregnant women, travelers from non-endemic areas, and people with HIV or AIDS are at substantially higher risk of contracting malaria and developing severe disease.
+
+Malaria is caused by Plasmodium parasites, not by a virus or bacteria. Five parasite species cause malaria in humans, and two of these species—Plasmodium falciparum and Plasmodium vivax—pose the greatest threat. Plasmodium falciparum is the deadliest malaria parasite and the most prevalent on the African continent, while Plasmodium vivax is the dominant malaria parasite in most countries outside sub-Saharan Africa.
+
+Transmission
+Malaria is mostly spread to people through the bites of infected female Anopheles mosquitoes, known as malaria vectors. Anopheles mosquitoes generally bite between dusk and dawn. Transmission intensity depends on factors related to the parasite, the mosquito vector, the human host, and environmental conditions such as rainfall patterns, temperature, and humidity.
+
+Malaria is not contagious from person to person through casual contact, coughing, or sharing food. Less commonly, malaria parasites can also be transmitted through blood transfusion, organ transplantation, or the shared use of contaminated needles or syringes, as well as from mother to unborn infant before or during delivery (congenital malaria).
+
+Symptoms
+Symptoms of malaria usually appear 10 to 15 days after the infective mosquito bite, though some strains of Plasmodium vivax can have delayed onset. The initial symptoms—fever, headache, and chills—may be mild and difficult to recognize as malaria, resembling common viral illnesses. Other uncomplicated symptoms can include fatigue, muscle aches, sweating, nausea, and vomiting.
+
+If Plasmodium falciparum malaria is not diagnosed and treated promptly, it can progress to severe illness and death within 24 hours. Severe malaria symptoms include:
+- Extreme tiredness and fatigue
+- Impaired consciousness or confusion
+- Multiple convulsions or seizures
+- Difficulty breathing and respiratory distress
+- Dark or bloody urine
+- Jaundice (yellowing of the eyes and skin)
+- Abnormal bleeding and severe anemia
+
+Prevention and Global Control Strategies
+WHO recommends a multi-pronged approach to prevent malaria and reduce transmission in endemic communities and among travelers:
+- Vector control: Sleeping under insecticide-treated nets (ITNs) is one of the most effective ways to prevent bites from night-biting Anopheles mosquitoes. Indoor residual spraying (IRS) of interior house walls with approved insecticides also rapidly reduces malaria transmission.
+- Malaria vaccines: WHO recommends the widespread rollout of the RTS,S/AS01 and R21/Matrix-M malaria vaccines for the prevention of Plasmodium falciparum malaria in children living in regions with moderate-to-high transmission.
+- Preventive chemotherapies: WHO recommends targeted preventive antimalarial medicines for high-risk groups in endemic regions, including intermittent preventive treatment during pregnancy (IPTp), perennial malaria chemoprevention (PMC) for young children, and seasonal malaria chemoprevention (SMC) during peak transmission seasons.
+- Travelers: Visitors to malaria-endemic areas should seek pre-travel medical advice regarding chemoprophylaxis and bite prevention measures before departure.
+- Early diagnosis and prompt care: WHO recommends that all suspected malaria cases be confirmed using parasite-based diagnostic testing (either microscopy or a rapid diagnostic test) before administering antimalarial therapy, typically artemisinin-based combination therapies (ACTs) for P. falciparum malaria.

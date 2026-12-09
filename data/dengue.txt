@@ -1,0 +1,32 @@
+Dengue and severe dengue
+https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+Overview and Key Facts
+Dengue (break-bone fever) is a viral infection that spreads from mosquitoes to people. It is more common in tropical and subtropical climates, particularly in urban and semi-urban settings. About half of the world's population is now at risk of dengue, with an estimated 100 to 400 million infections occurring each year worldwide. While many dengue infections are asymptomatic or produce only mild illness, the virus can occasionally develop into severe dengue, a potentially fatal complication involving plasma leakage, fluid accumulation, respiratory distress, severe bleeding, or organ impairment.
+
+Dengue is caused by a virus of the Flaviviridae family and there are four distinct, closely related serotypes of the virus that cause dengue: DENV-1, DENV-2, DENV-3, and DENV-4. Recovery from infection by one serotype provides lifelong immunity against that particular serotype. However, cross-immunity to the other serotypes after recovery is only partial and temporary. Subsequent infections (secondary infection) by other serotypes increase the risk of developing severe dengue.
+
+Transmission
+The dengue virus is transmitted to humans through the bites of infected female mosquitoes, primarily the Aedes aegypti mosquito and, to a lesser extent, Aedes albopictus. These vectors also transmit chikungunya, yellow fever, and Zika viruses. Aedes aegypti mosquitoes commonly live in and around human habitations and breed in standing water found in discarded tires, flower pots, buckets, and uncovered water storage containers. Unlike malaria vectors, Aedes mosquitoes primarily bite during the daytime, with peak biting periods occurring in the early morning and in the evening before dusk.
+
+After feeding on a person infected with dengue virus, the mosquito carries the virus and, following an incubation period, can transmit it to other humans for the rest of its lifespan. Infected humans, whether symptomatic or asymptomatic, are the main carriers and multipliers of the virus, serving as a source of infection for uninfected mosquitoes.
+
+Symptoms and Warning Signs
+Most people with dengue have mild or no symptoms and recover within 1 to 2 weeks. When symptoms do appear, they usually begin 4 to 10 days after an infected mosquito bite and typically last for 2 to 7 days. Common symptoms of dengue include:
+- Sudden high fever (often around 40 degrees Celsius / 104 degrees Fahrenheit)
+- Severe headache
+- Pain behind the eyes
+- Severe muscle, bone, and joint pains
+- Nausea and vomiting
+- Swollen glands
+- Skin rash
+
+Individuals who are infected for the second time are at greater risk of severe dengue. Severe dengue symptoms often appear after the initial fever goes away (typically 24 to 48 hours after fever subsides). Warning signs of severe dengue require urgent medical attention and include severe abdominal pain, persistent vomiting, rapid breathing, bleeding gums or nose, fatigue, restlessness, blood in vomit or stool, extreme thirst, pale and cold skin, and feeling weak.
+
+Prevention, Control, and Supportive Awareness
+There is no specific antiviral treatment for dengue. Medical care focuses on early detection of warning signs, careful clinical monitoring, and supportive fluid management, which reduces fatality rates for severe dengue to below 1 percent when accessed early. According to WHO public health guidance, non-steroidal anti-inflammatory drugs (NSAIDs) such as aspirin and ibuprofen should be avoided in suspected dengue because they can increase the risk of bleeding; paracetamol (acetaminophen) is commonly used for fever and pain relief under medical guidance.
+
+Preventing dengue relies primarily on controlling mosquito vectors and protecting against bites:
+- Wear clothing that covers as much of the body as possible and use insect repellents containing DEET, IR3535, or Icaridin according to product instructions.
+- Use window screens, door screens, mosquito coils, and insecticide-treated bed nets, especially when sleeping during the day.
+- Eliminate mosquito breeding sites by covering, emptying, and cleaning domestic water storage containers weekly, disposing of solid waste properly, and removing stagnant water from flower pots and outdoor containers.
+- WHO recommends targeted vaccination with approved dengue vaccines (such as TAK-003) for children aged 6 to 16 years in settings with high dengue transmission intensity and high disease burden.

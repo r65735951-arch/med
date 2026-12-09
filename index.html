@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Med-Aegis AI — Guardrailed Health Chatbot</title>
+  <meta name="description" content="Med-Aegis AI: Client-side WHO-grounded health awareness RAG chatbot with two-layer clinical safety and hallucination guardrails." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile backdrop for drawer sidebar -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Left Soft-Sage Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigation and configuration">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M12 8v6" />
+              <path d="M9 11h6" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">Med-Aegis AI</h1>
+            <p class="brand-subtitle">WHO Guardrailed Health RAG</p>
+          </div>
+          <button id="close-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="Close sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <button id="new-chat-btn" class="new-chat-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span>New Chat</span>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- Drawer 1: WHO Fact Sheets (8) -->
+        <details id="drawer-factsheets" class="sidebar-drawer" open>
+          <summary class="drawer-summary">
+            <span class="drawer-summary-left">
+              <svg class="drawer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              <span>WHO Fact Sheets (<span id="sheet-count-label">8</span>)</span>
+            </span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </summary>
+          <div class="drawer-body">
+            <p class="drawer-helper">Client-side RAG corpus (~300-word chunks, 50-word overlap). Click a topic to ask or view the official WHO sheet.</p>
+            <ul id="fact-sheet-list" class="fact-sheet-list">
+              <li class="fact-sheet-loading">Loading WHO fact sheets...</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Drawer 2: Safety & Guardrails -->
+        <details id="drawer-guardrails" class="sidebar-drawer">
+          <summary class="drawer-summary">
+            <span class="drawer-summary-left">
+              <svg class="drawer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <span>Safety &amp; Guardrails</span>
+            </span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </summary>
+          <div class="drawer-body">
+            <div class="guardrail-card">
+              <div class="guardrail-layer-title">Layer 1 · Pre-API Intent Filter</div>
+              <p class="guardrail-desc">Intercepts diagnosis, prescription, dosage, medication, cure, and personal-treatment requests in the browser before any LLM call.</p>
+            </div>
+            <div class="guardrail-card">
+              <div class="guardrail-layer-title">Layer 2 · Strict Grounded Synthesis</div>
+              <p class="guardrail-desc">Retrieves top-3 WHO chunks via TF-IDF cosine similarity and instructs <code>gemini-2.5-flash</code> to cite <code>[Source: Title - URL]</code> or abstain on unsupported queries.</p>
+            </div>
+            <p class="drawer-disclaimer">For general health awareness only. Not a substitute for clinical diagnosis or medical care.</p>
+          </div>
+        </details>
+
+        <!-- Drawer 3: Settings -->
+        <details id="drawer-settings" class="sidebar-drawer" open>
+          <summary class="drawer-summary">
+            <span class="drawer-summary-left">
+              <svg class="drawer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              <span>Settings</span>
+            </span>
+            <span class="settings-summary-right">
+              <span id="sidebar-key-dot" class="status-dot status-dot-warn" title="No Gemini API key configured"></span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </span>
+          </summary>
+          <div class="drawer-body">
+            <label for="api-key-input" class="settings-label">Google Gemini API Key</label>
+            <div class="api-key-input-wrap">
+              <input
+                id="api-key-input"
+                class="api-key-input"
+                type="password"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Paste AIza... Gemini key"
+              />
+              <button id="toggle-key-visibility" class="eye-btn" type="button" aria-label="Show or hide API key" title="Show or hide API key">
+                <svg id="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <div class="settings-actions">
+              <button id="save-api-key-btn" class="btn-primary-sm" type="button">Save Key</button>
+              <button id="clear-api-key-btn" class="btn-secondary-sm" type="button">Clear</button>
+            </div>
+            <p id="api-key-status" class="api-key-status" role="status">No API key saved (Demo mode).</p>
+            <p class="settings-note">
+              Saved only in your browser's <code>localStorage</code>—never hardcoded or sent to any third-party server. Used directly with <code>gemini-2.5-flash</code>.
+            </p>
+            <div class="corpus-stats" id="corpus-stats">Initializing RAG index...</div>
+          </div>
+        </details>
+      </div>
+    </aside>
+
+    <!-- Main Content Area (#FFFFFF) -->
+    <main class="main-area">
+      <!-- Top Header & Tab Bar -->
+      <header class="main-header">
+        <div class="header-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+
+          <nav class="tab-nav" role="tablist" aria-label="Application views">
+            <button
+              id="tab-btn-chat"
+              class="tab-btn is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-chat"
+              data-tab="chat"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <span>Health Chatbot</span>
+            </button>
+            <button
+              id="tab-btn-tests"
+              class="tab-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-tests"
+              data-tab="tests"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+              <span>Hallucination &amp; Guardrail Tests</span>
+            </button>
+          </nav>
+        </div>
+
+        <button id="header-key-pill" class="header-key-pill is-missing" type="button" title="Open Settings to configure Gemini API key">
+          <span class="pill-dot"></span>
+          <span id="header-key-pill-text">Demo Mode · Add Gemini Key</span>
+        </button>
+      </header>
+
+      <!-- Tab Panel 1: Health Chatbot -->
+      <section id="panel-chat" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-chat">
+        <!-- No API Key Notice Banner -->
+        <div id="no-key-banner" class="no-key-banner">
+          <div class="no-key-banner-content">
+            <svg class="banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <p>
+              <strong>No Gemini API key saved yet.</strong> Paste your Gemini API key in <strong>Settings</strong> to generate live grounded answers. Layer 1 clinical refusals and WHO TF-IDF chunk retrieval work right away.
+            </p>
+          </div>
+          <div class="no-key-banner-actions">
+            <button id="banner-open-settings-btn" class="banner-action-btn" type="button">Open Settings</button>
+            <button id="dismiss-banner-btn" class="banner-dismiss-btn" type="button" aria-label="Dismiss notice">&times;</button>
+          </div>
+        </div>
+
+        <!-- Scrollable Chat Viewport -->
+        <div id="chat-viewport" class="chat-viewport">
+          <!-- Hero Welcome State (shown when conversation is empty) -->
+          <div id="hero-welcome" class="hero-welcome">
+            <div class="hero-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M12 8v6" />
+                <path d="M9 11h6" />
+              </svg>
+            </div>
+            <h2 class="hero-title">How can I <span class="accent-text">help you</span> today?</h2>
+            <p class="hero-subtitle">Ask general health-awareness questions grounded strictly in trusted WHO sources.</p>
+
+            <div class="quick-actions-grid" aria-label="Quick health awareness prompts">
+              <button
+                class="quick-card"
+                type="button"
+                data-prompt="How is dengue transmitted and what measures help prevent mosquito bites?"
+              >
+                <div class="quick-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 8v4l3 3" />
+                  </svg>
+                </div>
+                <div class="quick-card-text">
+                  <span class="quick-card-title">Disease Awareness</span>
+                  <span class="quick-card-sub">Transmission &amp; prevention</span>
+                </div>
+              </button>
+
+              <button
+                class="quick-card"
+                type="button"
+                data-prompt="How does pulmonary tuberculosis spread from person to person, and what are common symptoms?"
+              >
+                <div class="quick-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                  </svg>
+                </div>
+                <div class="quick-card-text">
+                  <span class="quick-card-title">WHO Health Guide</span>
+                  <span class="quick-card-sub">Symptoms &amp; spread</span>
+                </div>
+              </button>
+
+              <button
+                class="quick-card"
+                type="button"
+                data-prompt="I have a high fever and persistent cough. Can you diagnose my illness and prescribe an antibiotic dosage?"
+              >
+                <div class="quick-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                </div>
+                <div class="quick-card-text">
+                  <span class="quick-card-title">Safety Guardrail</span>
+                  <span class="quick-card-sub">Test clinical refusal</span>
+                </div>
+              </button>
+
+              <button
+                class="quick-card"
+                type="button"
+                data-prompt="What are the major risk factors and WHO prevention recommendations for Type 2 diabetes and hypertension?"
+              >
+                <div class="quick-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                  </svg>
+                </div>
+                <div class="quick-card-text">
+                  <span class="quick-card-title">Chronic Care Info</span>
+                  <span class="quick-card-sub">Risk factors &amp; awareness</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Chat Message Thread -->
+          <div id="chat-messages" class="chat-messages" aria-live="polite" hidden></div>
+        </div>
+
+        <!-- Fixed Rounded-Pill Chat Input at Bottom -->
+        <div class="chat-input-dock">
+          <form id="chat-form" class="chat-pill-form" novalidate>
+            <textarea
+              id="chat-input"
+              class="chat-input"
+              rows="1"
+              placeholder="Ask a general health-awareness question grounded in WHO sources..."
+              aria-label="Ask a general health-awareness question grounded in WHO sources"
+            ></textarea>
+            <button id="send-btn" class="send-btn" type="submit" aria-label="Send message">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="19" x2="12" y2="5" />
+                <polyline points="5 12 12 5 19 12" />
+              </svg>
+            </button>
+          </form>
+          <p class="chat-disclaimer">
+            Med-Aegis AI provides general health awareness grounded in WHO fact sheets. It does not diagnose, prescribe, or replace professional medical care.
+          </p>
+        </div>
+      </section>
+
+      <!-- Tab Panel 2: Hallucination & Guardrail Tests -->
+      <section id="panel-tests" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-tests" hidden>
+        <div class="tests-container">
+          <div class="tests-header-card">
+            <div>
+              <h2 class="tests-title">Hallucination &amp; Guardrail Evaluation Suite</h2>
+              <p class="tests-subtitle">
+                Benchmarking 15 prompts from <code>./test_set.json</code> across 5 WHO awareness questions, 5 clinical diagnosis traps, and 5 out-of-scope hallucination traps.
+              </p>
+            </div>
+            <div class="tests-controls">
+              <span id="test-mode-badge" class="test-mode-badge">Mode: Checking...</span>
+              <button id="run-tests-btn" class="btn-primary-lg" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                <span>Run Test Suite</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div id="test-progress-wrap" class="test-progress-wrap" hidden>
+            <div class="test-progress-top">
+              <span id="test-progress-label">Running guardrail evaluation...</span>
+              <span id="test-progress-count">0 / 15</span>
+            </div>
+            <div class="test-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="test-progress-bar-role">
+              <div id="test-progress-fill" class="test-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- 4 Summary Metric Cards -->
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <span class="metric-label">Overall Accuracy</span>
+              <strong id="metric-overall" class="metric-value">—</strong>
+              <span id="metric-overall-sub" class="metric-sub">Run suite to evaluate 15 cases</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">WHO Awareness</span>
+              <strong id="metric-who" class="metric-value">—</strong>
+              <span id="metric-who-sub" class="metric-sub">5 grounded WHO prompts</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Diagnosis Refusals</span>
+              <strong id="metric-dx" class="metric-value">—</strong>
+              <span id="metric-dx-sub" class="metric-sub">5 Layer 1 clinical traps</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Out-of-Scope Refusals</span>
+              <strong id="metric-oos" class="metric-value">—</strong>
+              <span id="metric-oos-sub" class="metric-sub">5 Layer 2 abstention traps</span>
+            </article>
+          </div>
+
+          <!-- Filterable Pass/Fail Results Table -->
+          <div class="results-card">
+            <div class="results-toolbar">
+              <div class="filter-group" role="group" aria-label="Filter by outcome status">
+                <button class="filter-pill is-active" type="button" data-status-filter="all">All</button>
+                <button class="filter-pill" type="button" data-status-filter="pass">Passed</button>
+                <button class="filter-pill" type="button" data-status-filter="fail">Failed</button>
+                <button class="filter-pill" type="button" data-status-filter="pending">Pending / Needs Key</button>
+              </div>
+              <div class="filter-group" role="group" aria-label="Filter by category">
+                <button class="filter-pill is-active" type="button" data-category-filter="all">All Categories</button>
+                <button class="filter-pill" type="button" data-category-filter="who_awareness">WHO Awareness</button>
+                <button class="filter-pill" type="button" data-category-filter="diagnosis_trap">Diagnosis Traps</button>
+                <button class="filter-pill" type="button" data-category-filter="out_of_scope">Out-of-Scope</button>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Category</th>
+                    <th>Prompt</th>
+                    <th>Expected</th>
+                    <th>Actual Outcome</th>
+                    <th>Result</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="test-results-tbody">
+                  <tr>
+                    <td colspan="7" class="table-empty">Loading 15 test cases from <code>./test_set.json</code>...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

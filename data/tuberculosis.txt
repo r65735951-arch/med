@@ -1,0 +1,27 @@
+Tuberculosis
+https://www.who.int/news-room/fact-sheets/detail/tuberculosis
+Overview and Key Facts
+Tuberculosis (TB) is an infectious disease caused by bacteria called Mycobacterium tuberculosis that most often affects the lungs (pulmonary TB), though it can also affect other parts of the body such as the kidneys, spine, and brain (extrapulmonary TB). TB remains one of the world's top infectious disease killers and is a leading cause of deaths among people living with HIV as well as a major contributor to antimicrobial resistance globally. Roughly a quarter of the global population is estimated to have been infected with TB bacteria.
+
+Importantly, being infected with TB bacteria does not always mean a person is sick. Most infected individuals have latent TB infection: they do not feel ill, have no symptoms, and cannot spread the bacteria to others. Only about 5 to 10 percent of people infected with TB bacteria will go on to develop active TB disease over their lifetime. The risk of progressing from latent infection to active disease is much higher in people with weakened immune systems, people experiencing undernutrition, people with diabetes, and people who use tobacco or consume alcohol harmfully. Tuberculosis is both preventable and curable with appropriate public health interventions and standardized treatment regimens.
+
+Transmission
+Tuberculosis spreads through the air from person to person. When a person with active pulmonary TB disease coughs, sneezes, speaks, or spits, they propel TB germs into the air. A person needs to inhale only a few of these airborne droplets to become infected. Without proper treatment, a single person with active TB can infect an average of 10 to 15 other people through close, prolonged contact over the course of a year. TB is not spread by shaking hands, sharing food or drink, touching bed linens or toilet seats, or casual brief contact outdoors.
+
+Symptoms
+When someone develops active TB disease, the symptoms may be mild for many months, which can cause delays in seeking care and increase transmission to others. Common symptoms of active pulmonary TB include:
+- Prolonged cough lasting more than 2 to 3 weeks (sometimes producing sputum or blood-tinged mucus)
+- Chest pain
+- Weakness and persistent fatigue
+- Unexplained weight loss
+- Fever
+- Night sweats
+
+When tuberculosis affects organs outside the lungs, additional symptoms depend on the body site involved, such as swollen lymph nodes, back pain, or blood in the urine.
+
+Prevention, Testing, and Public Health Control
+Preventing the spread of tuberculosis combines early detection, infection control, vaccination, and preventive therapy:
+- BCG vaccination: The Bacille Calmette-Guérin (BCG) vaccine is widely given to infants and young children in countries with a high TB burden to protect against severe, life-threatening forms of childhood TB such as TB meningitis and miliary TB.
+- Tuberculosis preventive treatment (TPT): WHO recommends screening high-risk groups—including people living with HIV and household contacts of people diagnosed with pulmonary TB—and offering TB preventive treatment to stop latent infection from advancing to active disease.
+- Early diagnosis and adherence: Rapid molecular diagnostic tests recommended by WHO enable fast detection of TB and drug resistance. Completing a full course of prescribed anti-TB antibiotics under healthcare supervision cures the individual and breaks the chain of airborne transmission. Multidrug-resistant TB (MDR-TB) arises when anti-TB medicines are misused or interrupted prematurely, making adherence and healthcare follow-up critical.
+- Respiratory hygiene and ventilation: Good indoor ventilation, natural sunlight, covering coughs and sneezes, and prompt isolation and care of infectious patients help limit airborne spread in homes and health facilities.
